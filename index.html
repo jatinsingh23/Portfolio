@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jatin Singh - GTM Engineer & Digital Marketing Expert</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #fbbf24;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 20px 45px;
+            font-size: 1.15em;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.5);
+        }
+
+        .cta-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 20px 45px;
+            font-size: 1.15em;
+            font-weight: 700;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-secondary:hover {
+            background: white;
+            color: #6366f1;
+            border-color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 90px 20px;
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 80px 20px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #10b981 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 3em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #1e293b;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.25em;
+            color: #64748b;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 45px;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #d946ef);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            border-color: #6366f1;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            color: #1e293b;
+            font-weight: 800;
+        }
+
+        .service-card p {
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-card li {
+            padding: 10px 0;
+            color: #475569;
+            padding-left: 30px;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .service-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .gtm-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 90px 20px;
+        }
+
+        .gtm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 50px auto 0;
+        }
+
+        .gtm-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+
+        .gtm-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 50px rgba(59, 130, 246, 0.2);
+        }
+
+        .gtm-card h3 {
+            color: #1e293b;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .gtm-card ul {
+            list-style: none;
+        }
+
+        .gtm-card li {
+            padding: 10px 0;
+            color: #475569;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 500;
+        }
+
+        .gtm-card li:last-child {
+            border-bottom: none;
+        }
+
+        .testimonials {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 90px 20px;
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 50px auto 0;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .quote-icon {
+            font-size: 3em;
+            color: #fbbf24;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: rgba(255, 255, 255, 0.9);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .author-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95em;
+        }
+
+        .rating {
+            color: #fbbf24;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .cta-section h2 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -1px;
+        }
+
+        .cta-section p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 50px auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .contact-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .contact-card a {
+            color: white;
+            text-decoration: none;
+            word-break: break-all;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        footer strong {
+            color: #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2em;
+            }
+
+            .section-title {
+                font-size: 2.2em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-primary, .cta-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .services-grid, .gtm-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 GTM Engineer & Growth Specialist</div>
+            <h1>Jatin <span>Singh</span></h1>
+            <p class="subtitle">Go-To-Market Engineer + Digital Marketing Expert</p>
+            <p>I bridge the gap between technology and marketing. Specialized in GTM strategies, marketing automation, data-driven campaigns, and building scalable lead generation systems for SaaS, IT, and agencies.</p>
+            <div class="cta-buttons">
+                <a href="tel:7900728085" class="cta-primary">📞 Book a Strategy Call</a>
+                <a href="mailto:sbala9296@gmail.com" class="cta-secondary">✉️ Let's Collaborate</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">800+</span>
+                <span class="stat-label">Qualified Leads Delivered</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">75+</span>
+                <span class="stat-label">GTM Campaigns Launched</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">5X</span>
+                <span class="stat-label">Average Pipeline Growth</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Marketing Tools Mastered</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- GTM Services Section -->
+    <div class="container">
+        <h2 class="section-title"><span>GTM Engineering</span> Services</h2>
+        <p class="section-subtitle">Technical marketing solutions that drive measurable business outcomes</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🎯</span>
+                <h3>GTM Strategy & Execution</h3>
+                <p>End-to-end go-to-market planning and implementation:</p>
+                <ul>
+                    <li>Market research & ICP definition</li>
+                    <li>Product positioning & messaging</li>
+                    <li>Multi-channel launch strategies</li>
+                    <li>Sales & marketing alignment</li>
+                    <li>Growth experimentation framework</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🔧</span>
+                <h3>Marketing Automation Stack</h3>
+                <p>Build and optimize your entire martech infrastructure:</p>
+                <ul>
+                    <li>CRM setup & customization (HubSpot, Salesforce)</li>
+                    <li>Marketing automation workflows</li>
+                    <li>API integrations & data sync</li>
+                    <li>Zapier automation pipelines</li>
+                    <li>Analytics & attribution tracking</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">📊</span>
+                <h3>Data-Driven Lead Generation</h3>
+                <p>Systematic approach to filling your pipeline:</p>
+                <ul>
+                    <li>Inbound: SEO, Content, Paid Ads</li>
+                    <li>Outbound: LinkedIn + Cold Email</li>
+                    <li>Python-powered data mining & enrichment</li>
+                    <li>A/B testing & conversion optimization</li>
+                    <li>Lead scoring & qualification systems</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">💻</span>
+                <h3>Technical SEO & Analytics</h3>
+                <p>Engineer your organic growth engine:</p>
+                <ul>
+                    <li>Technical SEO audits & implementation</li>
+                    <li>Google Analytics 4 & GTM setup</li>
+                    <li>Conversion tracking & event setup</li>
+                    <li>Data layer implementation</li>
+                    <li>Performance monitoring dashboards</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🚀</span>
+                <h3>Growth Experimentation</h3>
+                <p>Rapid testing to find what scales:</p>
+                <ul>
+                    <li>Landing page & funnel optimization</li>
+                    <li>Email & messaging experiments</li>
+                    <li>Channel testing & validation</li>
+                    <li>Creative & copy iteration</li>
+                    <li>Weekly sprint-based execution</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">📈</span>
+                <h3>Paid Media Management</h3>
+                <p>ROI-focused advertising across platforms:</p>
+                <ul>
+                    <li>Google Ads (Search, Display, YouTube)</li>
+                    <li>Meta Ads (Facebook, Instagram)</li>
+                    <li>LinkedIn Ads for B2B</li>
+                    <li>Budget optimization & bidding</li>
+                    <li>Creative testing & performance analysis</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- GTM Tech Stack Section -->
+    <div class="gtm-section">
+        <div class="container">
+            <h2 class="section-title">My <span>GTM Tech Stack</span></h2>
+            <p class="section-subtitle">The tools I leverage to build scalable marketing systems</p>
+            
+            <div class="gtm-grid">
+                <div class="gtm-card">
+                    <h3>🎯 Automation & CRM</h3>
+                    <ul>
+                        <li>HubSpot (Advanced certified)</li>
+                        <li>Salesforce</li>
+                        <li>Zapier (1000+ workflows built)</li>
+                        <li>Asana & Monday.com</li>
+                        <li>Make (Integromat)</li>
+                    </ul>
+                </div>
+
+                <div class="gtm-card">
+                    <h3>📧 Outbound Tools</h3>
+                    <ul>
+                        <li>Instantly.ai</li>
+                        <li>Smartlead.ai</li>
+                        <li>Lemlist</li>
+                        <li>Saleshandy</li>
+                        <li>Woodpecker</li>
+                    </ul>
+                </div>
+
+                <div class="gtm-card">
+                    <h3>💼 LinkedIn Automation</h3>
+                    <ul>
+                        <li>Expandi</li>
+                        <li>Heyreach.io</li>
+                        <li>Salestools.io</li>
+                        <li>Lempod</li>
+                        <li>Phantombuster</li>
+                    </ul>
+                </div>
+
+                <div class="gtm-card">
+                    <h3>🔍 Data & Research</h3>
+                    <ul>
+                        <li>Apollo.io</li>
+                        <li>ZoomInfo</li>
+                        <li>Clearbit</li>
+                        <li>Hunter.io</li>
+                        <li>Python (Beautiful Soup, Scrapy)</li>
+                    </ul>
+                </div>
+
+                <div class="gtm-card">
+                    <h3>📊 Analytics & Tracking</h3>
+                    <ul>
+                        <li>Google Analytics 4</li>
+                        <li>Google Tag Manager</li>
+                        <li>Mixpanel</li>
+                        <li>Hotjar</li>
+                        <li>Looker Studio</li>
+                    </ul>
+                </div>
+
+                <div class="gtm-card">
+                    <h3>💻 Development & SEO</h3>
+                    <ul>
+                        <li>Python (Data Science & Automation)</li>
+                        <li>Screaming Frog</li>
+                        <li>Ahrefs & SEMrush</li>
+                        <li>WordPress & Webflow</li>
+                        <li>Git & API integrations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="testimonials">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">What Clients Say</h2>
+            <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8);">Real feedback from real partnerships</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">Jatin transformed our entire GTM approach. His technical expertise combined with marketing knowledge helped us scale from 20 to 200+ qualified leads per month. The automation systems he built saved our team 15+ hours weekly.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h4>Rahul Sharma</h4>
+                            <p>CEO, TechFlow Solutions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">Working with Jatin was a game-changer for our SaaS startup. His data-driven approach to LinkedIn outbound and cold email generated 50+ demo calls in the first 60 days. He doesn't just execute - he strategizes and optimizes constantly.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PM</div>
+                        <div class="author-info">
+                            <h4>Priya Mehta</h4>
+                            <p>Founder, CloudSync AI</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">Jatin's expertise in marketing automation and GTM analytics is exceptional. He integrated our entire tech stack, built custom dashboards, and implemented attribution tracking that finally gave us clarity on what's working. Highly recommend!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AK</div>
+                        <div class="author-info">
+                            <h4>Amit Kumar</h4>
+                            <p>Marketing Director, DevScale</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <h2>Ready to Scale Your GTM Engine?</h2>
+        <p>Let's build a data-driven, automated marketing system that consistently fills your pipeline with qualified leads.</p>
+        <div class="cta-buttons">
+            <a href="tel:7900728085" class="cta-primary" style="background: white; color: #10b981; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);">📞 Call: 7900728085</a>
+            <a href="mailto:sbala9296@gmail.com" class="cta-secondary">✉️ Email Me</a>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <span class="contact-icon">📱</span>
+                <h3>Phone</h3>
+                <a href="tel:7900728085">+91 7900728085</a>
+            </div>
+
+            <div class="contact-card">
+                <span class="contact-icon">✉️</span>
+                <h3>Email</h3>
+                <a href="mailto:sbala9296@gmail.com">sbala9296@gmail.com</a>
+            </div>
